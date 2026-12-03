@@ -1,2 +1,405 @@
-<h1>안녕하세요! 제 첫 사이트입니다.</h1>
-<h1>안녕하세요! 제 첫 사이트입니다.</h1>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>청심회 결산 보고서</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      font-size: 17px; /* 어르신 가독성을 위한 기본 큰 폰트 */
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      font-size: 15px;
+      opacity: 0.9;
+      margin-top: 6px;
+    }
+
+    /* 연도 선택 탭 */
+    .year-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .year-btn {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 17px;
+      font-weight: 700;
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .year-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* 섹션 카드 */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .section-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    /* 요약 박스 (모바일 친화적 그리드) */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .summary-item {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .summary-item.highlight {
+      grid-column: span 2;
+      background: var(--primary-light);
+      border-color: #93c5fd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .summary-label {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .summary-value {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .summary-item.highlight .summary-label {
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .summary-item.highlight .summary-value {
+      font-size: 22px;
+      color: var(--primary);
+      margin-top: 0;
+    }
+
+    /* 테이블 스타일 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+
+    th, td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    th {
+      background: #f9fafb;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .date-col {
+      white-space: nowrap;
+      color: var(--muted);
+      font-size: 15px;
+      width: 78px;
+    }
+
+    tfoot td {
+      background: #f9fafb;
+      font-weight: 700;
+      font-size: 17px;
+      border-top: 2px solid var(--border);
+      border-bottom: none;
+      color: var(--text);
+    }
+
+    .notice {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 12px 0 24px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .year-tabs { display: none; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 id="report-title">2026년 청심회 결산 보고서</h1>
+      <p>청심회 총무 결산 내역 안내</p>
+    </header>
+
+    <!-- 연도 선택 버튼 영역 -->
+    <div class="year-tabs" id="year-tabs"></div>
+
+    <!-- 1. 수입 및 지출 결산 -->
+    <section class="card">
+      <h2 class="section-title">1. 수입 및 지출 결산</h2>
+      <div class="summary-grid" id="summary-grid"></div>
+    </section>
+
+    <!-- 2. 상세 내역 (수입) -->
+    <section class="card">
+      <h2 class="section-title">2. 상세 내역 (수입)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>산출 내역</th>
+            <th class="num">금액 (원)</th>
+          </tr>
+        </thead>
+        <tbody id="income-body"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">수입 계</td>
+            <td class="num" id="income-total">0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- 3. 지출 내역 -->
+    <section class="card">
+      <h2 class="section-title">3. 지출 내역</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="date-col">날짜</th>
+            <th>내역</th>
+            <th class="num">금액 (원)</th>
+          </tr>
+        </thead>
+        <tbody id="expense-body"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2">지출 계</td>
+            <td class="num" id="expense-total">0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <footer>
+      청심회 총무 보고용 페이지
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * [데이터 관리 영역]
+     * 매년 결산 시 아래 REPORT_DATA에 연도만 추가하시면 탭과 합계가 자동 계산됩니다.
+     */
+    const REPORT_DATA = {
+      "2026": {
+        title: "2026년 청심회 결산 보고서",
+        carryOver: 3259179, // 전년도 이월금 (※ 아버님 확인 후 필요시 3259000 등으로 수정)
+        incomes: [
+          { name: "회비 수입", detail: "월 200,000 × 6", amount: 1200000 },
+          { name: "정기 예금 수입", detail: "이자 수입", amount: 95000 }
+        ],
+        expenses: [
+          { date: "1월 8일", detail: "월례회 식대비 (어시장 다도랑어)", amount: 249000 },
+          { date: "3월 5일", detail: "월례회 식대비 (청수 오리)", amount: 158000 },
+          { date: "5월 5일", detail: "월례회 식대비 (창조 제일횟집)", amount: 329000 },
+          { date: "7월 4일", detail: "월례회 식대비 (청수 오리)", amount: 160000 },
+          { date: "9월 5일", detail: "월례회 식대비 (농협 명품관)", amount: 110000 },
+          { date: "11월 5일", detail: "월례회 식대비 (창조 제일횟집)", amount: 250000 }
+        ]
+      }
+      /* 내년(2027년) 추가 예시:
+      ,"2027": {
+        title: "2027년 청심회 결산 보고서",
+        carryOver: 3298179,
+        incomes: [ ... ],
+        expenses: [ ... ]
+      }
+      */
+    };
+
+    const formatNumber = (num) => num.toLocaleString("ko-KR");
+
+    function renderReport(year) {
+      const data = REPORT_DATA[year];
+      if (!data) return;
+
+      document.getElementById("report-title").textContent = data.title;
+
+      // 탭 활성화 표시
+      document.querySelectorAll(".year-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.year === year);
+      });
+
+      // 합계 자동 계산
+      const incomeSum = data.incomes.reduce((acc, item) => acc + item.amount, 0);
+      const totalIncome = data.carryOver + incomeSum;
+      const expenseSum = data.expenses.reduce((acc, item) => acc + item.amount, 0);
+      const balance = totalIncome - expenseSum;
+
+      // 1. 수입 및 지출 결산 렌더링
+      const summaryGrid = document.getElementById("summary-grid");
+      summaryGrid.innerHTML = `
+        <div class="summary-item">
+          <div class="summary-label">전년도 이월금</div>
+          <div class="summary-value">${formatNumber(data.carryOver)}원</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">수입 계</div>
+          <div class="summary-value">${formatNumber(incomeSum)}원</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">수입 총계</div>
+          <div class="summary-value">${formatNumber(totalIncome)}원</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">지출 계</div>
+          <div class="summary-value">${formatNumber(expenseSum)}원</div>
+        </div>
+        <div class="summary-item highlight">
+          <div class="summary-label">현 잔액</div>
+          <div class="summary-value">${formatNumber(balance)}원</div>
+        </div>
+      `;
+
+      // 2. 수입 상세 내역 렌더링
+      const incomeBody = document.getElementById("income-body");
+      incomeBody.innerHTML = data.incomes
+        .map(
+          (item) => `
+          <tr>
+            <td>${item.name}</td>
+            <td style="color: var(--muted); font-size: 15px;">${item.detail}</td>
+            <td class="num">${formatNumber(item.amount)}</td>
+          </tr>
+        `
+        )
+        .join("");
+      document.getElementById("income-total").textContent = formatNumber(incomeSum) + "원";
+
+      // 3. 지출 내역 렌더링
+      const expenseBody = document.getElementById("expense-body");
+      expenseBody.innerHTML = data.expenses
+        .map(
+          (item) => `
+          <tr>
+            <td class="date-col">${item.date}</td>
+            <td>${item.detail}</td>
+            <td class="num">${formatNumber(item.amount)}</td>
+          </tr>
+        `
+        )
+        .join("");
+      document.getElementById("expense-total").textContent = formatNumber(expenseSum) + "원";
+    }
+
+    // 초기화
+    (function init() {
+      const years = Object.keys(REPORT_DATA).sort((a, b) => b - a);
+      const tabsContainer = document.getElementById("year-tabs");
+
+      years.forEach((year) => {
+        const btn = document.createElement("button");
+        btn.className = "year-btn";
+        btn.dataset.year = year;
+        btn.textContent = `${year}년 결산`;
+        btn.onclick = () => renderReport(year);
+        tabsContainer.appendChild(btn);
+      });
+
+      if (years.length > 0) {
+        renderReport(years[0]);
+      }
+    })();
+  </script>
+</body>
+</html>
